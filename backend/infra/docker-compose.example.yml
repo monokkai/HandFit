@@ -1,0 +1,24 @@
+include:
+  -  # path to api-gateway-service docker-compose file
+  -  # path to auth-service docker-compose file
+  -  # path to training-service docker-compose file
+  -  # path to users-service docker-compose file
+
+services:
+  nginx-service:
+    container_name: # container name
+    build:
+      context: ./nginx-service
+      dockerfile: Dockerfile
+    ports:
+      # ports
+    volumes:
+      # volimes
+    depends_on:
+      - api-gateway-service
+    networks:
+      - auth-network
+
+networks:
+  auth-network:
+    name: auth-network

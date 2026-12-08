@@ -1,0 +1,11 @@
+USE authdb;
+
+CREATE TABLE IF NOT EXISTS UserProgress (
+    Id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    UserId BIGINT NOT NULL,
+    WorkoutId BIGINT NOT NULL,
+    CompletedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    Duration INT,
+    Calories INT,
+    FOREIGN KEY (UserId) REFERENCES Users(Id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci; 
