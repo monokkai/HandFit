@@ -19,4 +19,4 @@ publish/
 .env.*
 !.env.example
 
-.yarn/install-state.gz
+**/.yarn/install-state.gz
