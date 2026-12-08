@@ -9,7 +9,7 @@ import { ConfigService } from "@nestjs/config";
 import { Request } from "express";
 
 interface JwtPayload {
-  sub: number
+  sub: number;
   username: string;
   iat?: number;
   exp?: number;
@@ -24,7 +24,7 @@ export class JwtAuthGuard implements CanActivate {
   constructor(
     private readonly jwtService: JwtService,
     private readonly configService: ConfigService
-  ) { }
+  ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest<AuthenticatedRequest>();

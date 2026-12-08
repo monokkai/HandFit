@@ -34,9 +34,6 @@ export default function AboutHero() {
         w="full"
         h="full"
         objectFit="cover"
-        onError={(e: React.SyntheticEvent<HTMLVideoElement, Event>) => {
-          console.error("Error loading video:", e);
-        }}
       >
         <source
           src="http://localhost:80/media/about_run.mp4"

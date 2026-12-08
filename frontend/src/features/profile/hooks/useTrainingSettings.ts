@@ -59,8 +59,7 @@ export function useTrainingSettings() {
           `${TRAINING_URL}/user-profiles/${user.id}`,
         );
         setSettings(buildSettings(response.data));
-      } catch (err) {
-        console.error("Failed to load profile:", err);
+      } catch {
         setError("Failed to load training settings");
       } finally {
         setLoading(false);

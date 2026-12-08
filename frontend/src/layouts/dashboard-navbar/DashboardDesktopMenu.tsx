@@ -42,9 +42,7 @@ export default function DashboardDesktopMenu({
   const handleLogout = async () => {
     try {
       await onLogout();
-    } catch (error) {
-      console.error("Logout failed:", error);
-    }
+    } catch {}
   };
 
   if (!username) {

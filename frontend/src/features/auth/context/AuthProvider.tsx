@@ -63,15 +63,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
         const token = localStorage.getItem("token");
         if (token) {
-          sendClientInfo(token).catch((error) => {
-            console.log("Cookie setup completed with warnings:", error);
-          });
+          sendClientInfo(token).catch(() => {});
         }
       } else {
         await clearAuthState();
       }
-    } catch (error) {
-      console.error("Auth check failed:", error);
+    } catch {
       await clearAuthState();
     } finally {
       setIsLoading(false);
@@ -98,12 +95,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           setUser(toUser(response.data.user));
         }
 
-        sendClientInfo(response.data.token).catch((error) => {
-          console.log(
-            "Cookie setup after login completed with warnings:",
-            error,
-          );
-        });
+        sendClientInfo(response.data.token).catch(() => {});
 
         router.push("/");
       } catch (error) {
@@ -123,8 +115,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       await clearAuthState();
       hasCheckedAuth.current = false;
       router.push("/auth");
-    } catch (error) {
-      console.error("Logout failed:", error);
+    } catch {
       await clearAuthState();
     } finally {
       setIsLoading(false);

@@ -32,7 +32,12 @@ export class User {
   @Column({ name: "IsActive", type: "tinyint", width: 1, default: 1 })
   isActive!: boolean;
 
-  @Column({ name: "RefreshToken", type: "varchar", length: 255, nullable: true })
+  @Column({
+    name: "RefreshToken",
+    type: "varchar",
+    length: 255,
+    nullable: true,
+  })
   refreshToken!: string | null;
 
   @Column({ name: "RefreshTokenExpiryTime", type: "datetime", nullable: true })

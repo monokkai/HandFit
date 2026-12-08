@@ -14,7 +14,6 @@ type UseEditProfileOptions = {
   onClose: () => void;
 };
 
-
 export function useEditProfile({
   user,
   onUpdate,

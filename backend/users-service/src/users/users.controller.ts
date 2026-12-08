@@ -25,7 +25,7 @@ interface AuthenticatedRequest extends Request {
 @Controller("api/users")
 @UseGuards(JwtAuthGuard)
 export class UsersController {
-  constructor(private readonly usersService: UsersService) { }
+  constructor(private readonly usersService: UsersService) {}
 
   @Get("me")
   async getCurrentUser(@Req() req: AuthenticatedRequest): Promise<UserProfile> {

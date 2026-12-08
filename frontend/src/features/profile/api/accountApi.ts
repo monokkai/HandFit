@@ -19,7 +19,7 @@ export type UpdateAccountPayload = {
   email: string;
   avatarUrl?: string;
   password?: string;
-  confirmPassword?: string,
+  confirmPassword?: string;
 };
 
 const authHeader = () => ({

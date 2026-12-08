@@ -24,8 +24,7 @@ const useUserProfile = (userId: number | undefined) => {
       );
       setData(data);
       setError(null);
-    } catch (err) {
-      console.error("Error fetching profile:", err);
+    } catch {
       setError("Failed to load profile data");
       setData(null);
     } finally {

@@ -3,8 +3,6 @@ import { ILevel, IWorkout } from "../types";
 
 export class LevelService {
   static async fetchLevelData(levelId: number, token: string): Promise<ILevel> {
-    console.log("Fetching workouts from:", TRAINING_ENDPOINTS.WORKOUTS);
-
     const workoutsResponse = await fetch(TRAINING_ENDPOINTS.WORKOUTS, {
       headers: {
         Authorization: `Bearer ${token}`,
@@ -12,19 +10,12 @@ export class LevelService {
       },
     });
 
-    console.log("Workouts response status:", workoutsResponse.status);
-
     if (!workoutsResponse.ok) {
-      const errorText = await workoutsResponse.text();
-      console.error("Workouts API error:", errorText);
       throw new Error(`Failed to fetch workouts: ${workoutsResponse.status}`);
     }
 
     let workouts: IWorkout[] = await workoutsResponse.json();
-    console.log("Received workouts:", workouts);
-
     if (!workouts || workouts.length === 0) {
-      console.log("No workouts from API, using mock data");
       workouts = [
         {
           id: 1,
@@ -57,8 +48,6 @@ export class LevelService {
     }
 
     const levelWorkouts = LevelService.getWorkoutsForLevel(levelId, workouts);
-    console.log("Level workouts for level", levelId, ":", levelWorkouts);
-
     return {
       id: levelId,
       title: `Level ${levelId}`,

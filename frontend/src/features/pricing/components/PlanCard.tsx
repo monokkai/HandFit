@@ -82,7 +82,6 @@ export default function PlanCard({ plan, index }: PlanCardProps) {
         }}
         _active={{ transform: "scale(0.98)" }}
         transition="background-color 0.15s, border-color 0.15s, transform 0.1s"
-        onClick={() => console.log(`Subscribing to ${plan.title}`)}
       >
         {plan.id === "free" ? "Get started" : "Subscribe now"}
       </Button>

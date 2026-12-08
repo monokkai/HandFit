@@ -40,9 +40,6 @@ export const sendClientInfo = async (token?: string) => {
     }
 
     const result = await response.json();
-    console.log("Cookie set response:", result);
     return result;
-  } catch (error) {
-    console.error("Failed to send cookie data:", error);
-  }
+  } catch {}
 };

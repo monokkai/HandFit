@@ -17,7 +17,6 @@ export function useDeleteAccount({
   const toast = useToast();
 
   const handleDeleteAccount = async () => {
-    console.log("🚀 Sending delete account request...");
     if (!password) {
       toast({
         title: "Password required",
@@ -49,8 +48,6 @@ export function useDeleteAccount({
 
       window.location.href = "/";
     } catch (error: any) {
-      console.error("Delete account error:", error);
-
       toast({
         title: "Error deleting account",
         description: error.response?.data?.message || "Please try again",

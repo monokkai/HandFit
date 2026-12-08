@@ -49,9 +49,7 @@ export default function DashboardMobileMenu({
     try {
       await onLogout();
       onClose();
-    } catch (error) {
-      console.error("Logout failed:", error);
-    }
+    } catch {}
   };
 
   return (

@@ -32,9 +32,7 @@ export const useWorkoutTimer = ({
 
       try {
         await saveWorkoutCompletion(user.id, workoutId);
-      } catch (error) {
-        console.error("Failed to save workout completion:", error);
-      }
+      } catch {}
     },
     [user],
   );
@@ -49,9 +47,7 @@ export const useWorkoutTimer = ({
           totalWorkouts,
           currentLevel: Math.floor(totalXP / 100) + 1,
         });
-      } catch (error) {
-        console.error("Failed to update stats:", error);
-      }
+      } catch {}
     },
     [user],
   );
@@ -134,9 +130,7 @@ export const useWorkoutTimer = ({
       setIsPlaying(false);
       setShowCompletion(true);
       onComplete();
-    } catch (error) {
-      console.error("Failed to complete level:", error);
-    }
+    } catch {}
   }, [levelData, user, onComplete]);
 
   return {

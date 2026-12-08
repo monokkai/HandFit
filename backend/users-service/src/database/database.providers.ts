@@ -16,7 +16,7 @@ export const databaseProviders = [
         synchronize: process.env.NODE_ENV === "development",
         extra: {
           allowPublicKeyRetrieval: true,
-        }
+        },
       });
       return dataSource.initialize();
     },

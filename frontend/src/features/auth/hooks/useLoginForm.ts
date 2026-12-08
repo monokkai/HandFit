@@ -38,7 +38,6 @@ export function useLoginForm() {
       router.push("/");
       router.refresh();
     } catch (err) {
-      console.error("Login error:", err);
       setError(
         err instanceof Error ? err.message : "Login failed. Please try again.",
       );

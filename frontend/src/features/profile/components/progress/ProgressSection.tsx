@@ -12,8 +12,6 @@ const ProgressSection: React.FC = () => {
   const { user } = useAuth();
   const { data: profile, loading, error } = useUserProfile(user?.id);
 
-  console.log("Profile in ProgressSection:", profile);
-
   if (error) {
     return <Text color="red.500">Failed to load progress data</Text>;
   }

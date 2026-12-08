@@ -6,4 +6,4 @@ import { DatabaseModule } from "./database/database.module";
 @Module({
   imports: [ConfigModule.forRoot(), DatabaseModule, UsersModule],
 })
-export class AppModule { }
+export class AppModule {}

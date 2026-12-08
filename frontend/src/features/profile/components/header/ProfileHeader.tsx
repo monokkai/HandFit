@@ -82,9 +82,7 @@ const ProfileHeader: React.FC = () => {
       <DeleteAccountModal
         isOpen={deleteModal.isOpen}
         onClose={deleteModal.onClose}
-        onSuccess={() => {
-          console.log("Account deleted successfully");
-        }}
+        onSuccess={() => {}}
       />
     </>
   );
