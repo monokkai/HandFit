@@ -7,7 +7,6 @@ frontend/node_modules/
 request.http
 work.txt
 
-# dependencies & build output
 node_modules/
 dist/
 bin/
@@ -16,7 +15,8 @@ publish/
 *.DotSettings.user
 .DS_Store
 
-# secrets (keep examples)
 .env
 .env.*
 !.env.example
+
+.yarn/install-state.gz
