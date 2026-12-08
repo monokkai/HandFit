@@ -3,7 +3,6 @@ BACKEND.md
 FRONEND.md
 frontend/node_modules/
 .claude/
-*/node_modules/
 .remember/
 request.http
 work.txt
